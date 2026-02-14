@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖🌟Lingo Lingo🌟💖</title>
+    <!-- Importamos la última versión estable de Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            /* Fondo con degradado animado suave */
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffd1ff, #a1c4fd);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            backdrop-filter: blur(10px); /* Efecto de vidrio esmerilado */
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 10;
+        }
+
+        .gif {
+            width: 180px; 
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        #text {
+            color: #d63384;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .highlight {
+            display: block;
+            margin-top: 20px;
+            color: #555;
+            font-style: italic;
+        }
+
+        .btn-volver {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 30px;
+            background-color: #ff4d94;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+
+        .btn-volver:hover {
+            transform: scale(1.1);
+            background-color: #d63384;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="Recursos/gatito feliz.gif" alt="gatito" class="gif">
+        <p id="text">No dudaba que tu respuesta fuera que <strong>¡SÍ!</strong></p>
+        <span class="highlight">Pero no sé cómo fue que pasó, pero mi mundo se volvió loco con tu hermosa sonrisa.🥺❤️</span>
+        <a href="Pregunta de nuevo.html" class="btn-volver">Volver</a>
+    </div>
+
+    <script>
+        // Función de fuegos artificiales optimizada
+        function launchFireworks() {
+            const duration = 10 * 1000; // 10 segundos
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            const randomInRange = (min, max) => Math.random() * (max - min) + min;
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                const particleCount = 50 * (timeLeft / duration);
+                
+                // Dispara desde la izquierda y derecha
+                confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } });
+                confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } });
+            }, 250);
+        }
+
+        // Se ejecuta al terminar de cargar la página
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof confetti === 'undefined') {
+                console.error("La librería de fuegos artificiales no cargó.");
+            } else {
+                launchFireworks();
+            }
+        });
+    </script>
+</body>
+</html>

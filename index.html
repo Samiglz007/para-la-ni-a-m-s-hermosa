@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <!-- Fuentes corregidas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <title>💖🌟Lingo Lingo🌟💖</title>
+</head>
+<body>
+    <section>
+        <!-- Audio con carga prioritaria -->
+        <audio id="musica-romantica" loop preload="auto">
+            <source src="Recursos/cancion.mp3" type="audio/mpeg">
+        </audio>
+
+        <div class="container">
+            <div class="image-box">
+                <div class="actual-image">
+                    <img src="Recursos/gatito.jpg" alt="gatito" class="gif" id="gif">
+                    <div class="texto-one">
+                        <p style="font-size: 1.4rem; text-align: center" id="text">
+                        ¿Quieres ser mi San Valentín?🥺❤️
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="yes-one">
+                <a href="Mensaje.html">
+                    <button class="yes" id="yes">Si</button>
+                </a>
+                <a href="Pregunta de nuevo.html">
+                    <button class="no" id="no">No</button>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const audio = document.getElementById('musica-romantica');
+        let musicaIniciada = false;
+
+        // Función maestra para activar el sonido
+        function activarSonido() {
+            if (!musicaIniciada) {
+                audio.play().then(() => {
+                    musicaIniciada = true;
+                    console.log("Música activada con éxito");
+                }).catch(err => console.log("Esperando interacción..."));
+            }
+        }
+
+        // 1. Intento automático a los 3 segundos (Solo funcionará si ya interactuó)
+        setTimeout(activarSonido, 3000);
+
+        // 2. FORZAR ACTIVACIÓN: Al mover el mouse, tocar la pantalla o hacer clic
+        // Esto desbloquea el audio en Chrome, Safari y móviles.
+        ['click', 'touchstart', 'mousemove', 'keydown'].forEach(evt => 
+            document.addEventListener(evt, activarSonido, { once: true })
+        );
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

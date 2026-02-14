@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖🌟Lingo Lingo🌟💖</title>
+    <!-- Librería de fuegos artificiales corregida -->
+    <script src="https://cdn.jsdelivr.net"></script>
+    <style>
+        body {
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffd1ff, #a1c4fd);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        .gif {
+            width: 180px; 
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+
+        #text {
+            color: #d63384;
+            font-size: 1.2rem;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            transition: all 0.3s;
+        }
+
+        .yes-one {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        button {
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .yes {
+            background-color: #ff4d94;
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(255, 77, 148, 0.3);
+            z-index: 20; /* Asegura que el botón SI quede arriba */
+        }
+
+        .no {
+            background-color: #ecf0f1;
+            color: #7f8c8d;
+            padding: 10px 25px;
+            font-size: 1rem;
+            position: relative;
+        }
+
+        a { text-decoration: none; }
+    </style>
+</head>
+<body>
+    <section>
+        <div class="container">
+            <img src="Recursos/gato enojado.gif" alt="gatito" class="gif">
+            <p id="text">
+                "Vale, oficialmente estoy a un 'no' de romper el récord mundial de persistencia (o de masoquismo, según se mire). ¿Qué tal si para San Valentín rompemos la racha y me dices que sí? Prometo que si aceptas, te doy un trofeo por tu paciencia infinita. <br>
+                <strong>¡La tercera es la vencida!</strong>"
+            </p>
+            
+            <div class="yes-one">
+                <a href="afirmación.html" id="btn-si-link">
+                    <button class="yes" id="btn-si">Si</button>
+                </a>
+                <button class="no" id="btn-no" onclick="interaccionNo()">No</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let escalaSi = 1;
+        let escalaNo = 1;
+        let contadorClicks = 0;
+
+        function interaccionNo() {
+            contadorClicks++;
+            const btnSi = document.getElementById('btn-si');
+            const btnNo = document.getElementById('btn-no');
+            const texto = document.getElementById('text');
+
+            // 1. El botón SI crece
+            escalaSi += 0.6;
+            btnSi.style.transform = `scale(${escalaSi})`;
+            
+            // 2. El botón NO se encoge
+            escalaNo -= 0.2;
+            if (escalaNo < 0.2) escalaNo = 0.2; 
+            btnNo.style.transform = `scale(${escalaNo})`;
+
+            // 3. Al TERCER clic, cambia el texto
+            if (contadorClicks >= 3) {
+                texto.innerHTML = "<strong>¡Ya no tienes espacio para decir que no! 😂</strong>";
+                texto.style.fontSize = "1.6rem";
+                texto.style.color = "#ff4d94";
+            }
+        }
+
+        // Efecto de fuegos artificiales al darle al SI
+        document.getElementById('btn-si').addEventListener('click', (e) => {
+            // Lanza una explosión de confeti antes de ir a la siguiente página
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff4d94', '#ffd1ff', '#ffffff']
+            });
+        });
+    </script>
+</body>
+</html>

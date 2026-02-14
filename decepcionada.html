@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Un mensaje para ti 💕</title>
+    <style>
+        body {
+            background-color: #ffeef2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            background: white;
+            width: 95%;
+            max-width: 500px; /* Un poco más ancho para lectura cómoda */
+            max-height: 90vh; /* Evita que la tarjeta se salga de la pantalla */
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.2);
+            border: 2px solid #ffb6c1;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .scroll-content {
+            overflow-y: auto; /* Permite scroll si el texto es muy largo */
+            padding-right: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Estilo de la barra de scroll */
+        .scroll-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        .scroll-content::-webkit-scrollbar-thumb {
+            background: #ffb6c1;
+            border-radius: 10px;
+        }
+
+        .gif {
+            width: 110px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            color: #d63384;
+            font-size: 1.6rem;
+            margin-top: 0;
+        }
+
+        .long-text {
+            color: #444;
+            font-size: 1rem;
+            line-height: 1.8;
+            text-align: justify; /* Texto alineado perfectamente */
+            margin-bottom: 10px;
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: auto; /* Empuja los botones al final */
+        }
+
+        .btn-love {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            background-color: #ff4d94;
+            color: white;
+            transition: all 0.3s ease; 
+        }
+
+        .btn-love:hover {
+            transform: scale(1.05);
+            background-color: #ff66a3;
+            box-shadow: 0 0 20px rgba(255, 77, 148, 0.8);
+            filter: brightness(1.1);
+        }
+
+        .highlight {
+            background-color: #d63384;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="scroll-content">
+            <img src="Recursos/decepcionada.webp"gatito" class="gif">
+            <h2>Ábrelo cuándo...</h2>
+            
+            <!-- Aquí puedes pegar todo el texto que quieras -->
+            <div class="long-text">
+                <p>
+                   Las decepciones son realmente tristes, te hacen abrir los ojos obligados por más que no quieras. Aquellas personas que lograron decepcionartefue solo por que tú esperabas algo de ellos que tú lo haces sin pedir nada a cambio, es decir, esperabas que ellos sean igual que tu o mejor, que hagan las cosas de las cuáles tu harias por ellos pero no luego las cosas no son como las pensamos es como así aprendemos, es duro pero la en realidad así es la única forma en la que aprendemos mediante decepciones y golpes.
+                </p>
+                <p>
+                  No quiero que te sientas mal, demuestra lo fuerte que eres por más que duela en el fondo de tu corazón, por que amor las decepciones de vienen de cualquier persona, vienen de las que más aprecias y quieres y siempre van a doler y mucho.
+                </p>
+                <p>
+                   Por eso respira hondo y tomate tu tiempo para calmarte y analizar las cosas. Se que es duro, pero tarata no darle importancia , al fin y a cabo te vas a  dar cuenta  de lo que realmente son las personaas por las que dabas todo y veras que será lo mejor para ti.
+                </p>
+                <p>
+                    ¡Te amo mucho!
+                </p>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <a href="dormir.html" class="btn-love highlight">Si te vas a dormir</a>
+            <a href="multimensajes.html" class="btn-love">Regresar al menú principal</a>
+        </div>
+    </div>
+</body>
+</html>

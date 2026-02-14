@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎁 Tu Regalo Especial 🎁</title>
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family: 'Poppins', sans-serif; }
+
+        /* Pantalla de bloqueo para forzar el clic */
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #ffdde1; display: flex; justify-content: center;
+            align-items: center; z-index: 1000; transition: opacity 0.8s ease;
+        }
+
+        .btn-entrar {
+            padding: 20px 40px; font-size: 1.5rem; background: #ff4d94;
+            color: white; border: none; border-radius: 50px; cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 77, 148, 0.4); font-weight: bold;
+        }
+
+        /* Contenido principal */
+        .main-content {
+            background: linear-gradient(135deg, #fff5f8 0%, #ffdde1 100%);
+            height: 100vh; display: flex; justify-content: center; align-items: center;
+        }
+
+        .gift-card {
+            background: white; padding: 50px 40px; border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(255, 77, 148, 0.2); text-align: center;
+            border: 2px solid #ffb6c1; max-width: 450px; width: 90%;
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; color: #ff4d94; font-size: 3.5rem; margin: 0 0 15px 0; }
+        p { color: #666; font-size: 1.2rem; line-height: 1.6; font-style: italic; }
+        .music-box { background: #fff0f5; padding: 25px; border-radius: 25px; margin-top: 30px; border: 2px dashed #ff4d94; }
+        audio { width: 100%; height: 45px; }
+    </style>
+</head>
+<body>
+
+    <!-- Esta pantalla obliga al usuario a interactuar -->
+    <div id="overlay">
+        <button class="btn-entrar" onclick="comenzar()">Presiona para ver tu regalo 🎁</button>
+    </div>
+
+    <div class="main-content">
+        <div class="gift-card">
+            <h1>Para Ti... ✨</h1>
+            <p>"Esta canción es un pedacito de lo que siento por ti. Espero que cada nota te recuerde lo especial que eres."</p>
+
+            <div class="music-box">
+                <!-- IMPORTANTE: El archivo debe estar en Recursos/cancion.mp3 -->
+                <audio id="player" controls loop preload="auto">
+                    <source src="Recursos/cancion.mp3" type="audio/mpeg">
+                    Tu navegador no soporta audio.
+                </audio>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function comenzar() {
+            const audio = document.getElementById('player');
+            const overlay = document.getElementById('overlay');
+
+            // 1. Iniciamos la música (el clic del botón lo permite)
+            audio.play().then(() => {
+                // 2. Si la música inicia, quitamos la pantalla de bloqueo
+                overlay.style.opacity = '0';
+                setTimeout(() => overlay.style.display = 'none', 800);
+            }).catch(err => {
+                alert("Por favor, asegúrate de que el archivo 'cancion.mp3' esté en la carpeta 'Recursos'");
+                console.error("Error de audio:", err);
+            });
+        }
+    </script>
+</body>
+</html>

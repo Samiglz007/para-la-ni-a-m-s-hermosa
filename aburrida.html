@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Un mensaje para ti 💕</title>
+    <style>
+        body {
+            background-color: #ffeef2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            background: white;
+            width: 95%;
+            max-width: 500px; /* Un poco más ancho para lectura cómoda */
+            max-height: 90vh; /* Evita que la tarjeta se salga de la pantalla */
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.2);
+            border: 2px solid #ffb6c1;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .scroll-content {
+            overflow-y: auto; /* Permite scroll si el texto es muy largo */
+            padding-right: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Estilo de la barra de scroll */
+        .scroll-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        .scroll-content::-webkit-scrollbar-thumb {
+            background: #ffb6c1;
+            border-radius: 10px;
+        }
+
+        .gif {
+            width: 110px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            color: #d63384;
+            font-size: 1.6rem;
+            margin-top: 0;
+        }
+
+        .long-text {
+            color: #444;
+            font-size: 1rem;
+            line-height: 1.8;
+            text-align: justify; /* Texto alineado perfectamente */
+            margin-bottom: 10px;
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: auto; /* Empuja los botones al final */
+        }
+
+        .btn-love {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            background-color: #ff4d94;
+            color: white;
+            transition: all 0.3s ease; 
+        }
+
+        .btn-love:hover {
+            transform: scale(1.05);
+            background-color: #ff66a3;
+            box-shadow: 0 0 20px rgba(255, 77, 148, 0.8);
+            filter: brightness(1.1);
+        }
+
+        .highlight {
+            background-color: #d63384;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="scroll-content">
+            <img src="Recursos/aburrida.gif"gatito" class="gif">
+            <h2>Ábrelo cuándo...</h2>
+            
+            <!-- Aquí puedes pegar todo el texto que quieras -->
+            <div class="long-text">
+                <p>
+                    De verdad lamento no poder estar ahí contigo, para molestarte, haciendote cariñito, cosquillas o simplemente estar abrazandote, besandote y diciendote lo mucho que te amo.
+                </p>
+                <p>
+                    Yo voy a estar ahí para ti para cuando me necesites, preguntandome que es lo que estoy haciendo o ven a verme de sorpresa.¡Has algo por favor! No desperdicies tu vida con aburrimiento, pero trata de hacer algo, la vida es corta que el tiempo perdido no vuelve. Busca a tu alrededor o precisamente recuerda todas las cosas que en algún momento te han sacado sonrisas y que estoy seguro que disfrutaras cada momento.
+                </p>
+                <p>
+                    Cuándo estes aburrida no lo pienses más y ya sea buscame, podemos ir de aventuras y pasar el tiempo juntos para que así salgamos de nuestras rutinas diarias. ASÍ QUE NO LO DUDES MÁS YO SIEMPRE TE ESTARÉ ESPERANDO.
+                </p>
+                <p>
+                    
+                </p>
+                <p>
+
+                </p>
+            </div>
+        </div>
+
+        <div class="button-group">
+            
+            <a href="multimensajes.html" class="btn-love">Regresar al menú principal</a>
+        </div>
+    </div>
+</body>
+</html>

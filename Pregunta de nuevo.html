@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Página de Respuesta</title>
+    <style>
+        /* Ajustes para que el diseño sea limpio y no se amontone */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #fff0f3;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.2);
+            border: 2px solid #ffb6c1;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            /* Esto asegura que la caja crezca con el texto */
+            height: auto !important; 
+        }
+
+        .gif {
+            width: 180px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        #text {
+            color: #d63384;
+            font-weight: 600;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        /* Mantenemos tus botones intactos, solo aseguramos su posición */
+        .yes-one {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <section>
+        <div class="container">
+            <div class="image-box">
+                <div class="actual-image">
+                    <img src="Recursos/gato llorando.jpg" alt="nuevo-gatito" class="gif">
+                    <div class="texto-one">
+                        <p style="font-size: 1.4rem; text-align: center" id="text">
+                            ¿Quisiste decir que SÍ, verdad? 🥺
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="yes-one">
+                <a href="Confirmación.html">
+                    <button class="yes" id="yes">Si</button>
+                </a>
+                <a href="Rechazo.html">
+                    <button class="no" id="no">No</button>
+                </a>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

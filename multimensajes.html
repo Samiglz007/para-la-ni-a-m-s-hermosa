@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Ábrelo cuando... 💕</title>
+    <style>
+        body {
+            background-color: #ffeef2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            background: white;
+            width: 95%;
+            max-width: 450px;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.2);
+            border: 2px solid #ffb6c1;
+            text-align: center;
+        }
+
+        .gif {
+            width: 100px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #d63384;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-love {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            background-color: #ff4d94;
+            color: white;
+            /* Transición suave para tamaño, color y brillo */
+            transition: all 0.3s ease; 
+        }
+
+        /* EFECTO DE BRILLO AL PASAR EL PUNTERO */
+        .btn-love:hover {
+            transform: scale(1.05);
+            background-color: #ff66a3;
+            /* Resplandor exterior */
+            box-shadow: 0 0 20px rgba(255, 77, 148, 0.8);
+            /* Aumento de intensidad de color */
+            filter: brightness(1.1);
+        }
+
+        /* Color especial para el botón de "Te amo" */
+        .highlight {
+            background-color: #d63384;
+        }
+
+        /* Brillo específico para el botón destacado */
+        .highlight:hover {
+            box-shadow: 0 0 20px rgba(214, 51, 132, 0.8);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="Recursos/noche estrellada.jpg" alt="gatito amor" class="gif">
+        
+        <h2>Ábrelo cuándo...</h2>
+        <p>Elige cómo te sientes hoy, mi amor:</p>
+
+        <div class="button-group">
+            <a href="Introduccion.html" class="btn-love">Este mensaje lo prepare para ti, así que entra</a>
+            <a href="enojada.html" class="btn-love">Estés enojada 😠</a>
+            <a href="celosa.html" class="btn-love">Estés celosa 🤨</a>
+            <a href="decepcionada.html" class="btn-love">Estés decepcionada 😔</a>
+            <a href="dormir.html" class="btn-love">Estés a punto de dormir 😴</a>
+            <a href="te amo.html" class="btn-love highlight">Si quieres saber cuánto TE AMO ❤️</a>
+            <a href="sola.html" class="btn-love">Si te sientes sola 🫂</a>
+            <a href="mal dia.html" class="btn-love">Tengas un mal día ☁️</a>
+            <a href="triste.html" class="btn-love">Estés triste 🥺</a>
+            <a href="aburrida.html" class="btn-love">Estés aburrida 🥱</a>
+            <a href="index.html" class="btn-love">Menú principal</a>
+        </div>
+    </div>
+</body>
+</html>
